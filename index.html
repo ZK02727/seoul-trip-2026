@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>首尔4日 · 行前清单看板（12/11-12/14）</title>
+<style>
+  :root{
+    --blue:#1E5AA8; --blue-deep:#0F3D73; --blue-bg:#EAF2FB; --blue-line:#C7D9EE;
+    --red:#E5484D; --green:#2FA44F; --amber:#D97706;
+    --ink:#1F2937; --ink2:#52637A; --ink3:#8A97A8; --card:#FFFFFF; --page:#F4F7FB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.65;padding-bottom:60px;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+  /* ===== 顶部 ===== */
+  header{background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue) 70%);color:#fff;padding:34px 0 30px;}
+  header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;}
+  .h-title{font-size:27px;font-weight:700;letter-spacing:1px;}
+  .h-sub{margin-top:8px;font-size:14px;opacity:.92;}
+  .h-sub b{background:rgba(255,255,255,.18);border-radius:6px;padding:2px 10px;margin-right:8px;font-weight:600;}
+  .h-meta{font-size:13px;text-align:right;opacity:.95;}
+  .h-meta div{margin-top:4px;}
+
+  /* 进度 */
+  .prog-wrap{background:#fff;border:1px solid var(--blue-line);border-radius:14px;padding:16px 20px;margin:-24px auto 22px;box-shadow:0 6px 18px rgba(15,61,115,.10);position:relative;}
+  .prog-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink2);}
+  .prog-row b{font-size:18px;color:var(--blue-deep);}
+  .prog-bar{height:10px;background:#E6EDF6;border-radius:6px;margin-top:9px;overflow:hidden;}
+  .prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),#3E8BD8);border-radius:6px;transition:width .35s;}
+  .btns{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;}
+  button{cursor:pointer;font-size:13px;border-radius:8px;padding:7px 16px;border:1px solid var(--blue-line);background:#fff;color:var(--blue-deep);font-weight:600;transition:.15s;}
+  button:hover{background:var(--blue-bg);border-color:var(--blue);}
+  button.warn{color:var(--red);border-color:#F2C1C3;}
+  button.warn:hover{background:#FDEEEE;border-color:var(--red);}
+
+  /* ===== 关键提醒横幅 ===== */
+  .alert{background:#FFF7ED;border:1.5px solid #F5C98A;border-left:6px solid var(--amber);border-radius:12px;padding:14px 18px;margin-bottom:22px;font-size:14px;color:#7C4A03;}
+  .alert b{color:#B45309;}
+  .alert li{margin:4px 0 0 20px;}
+
+  /* ===== 航班面板 ===== */
+  .flight-panel{background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue) 100%);border-radius:14px;padding:18px 20px 16px;margin-bottom:22px;color:#fff;box-shadow:0 6px 18px rgba(15,61,115,.18);}
+  .flight-panel .fp-title{font-size:14.5px;font-weight:700;letter-spacing:.5px;opacity:.96;margin-bottom:12px;}
+  .fp-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fcard{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:13px 16px 12px;}
+  .fcard .fc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .fcard .fc-no{font-size:21px;font-weight:800;letter-spacing:1px;}
+  .fcard .fc-date{font-size:12px;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 10px;}
+  .fcard .fc-route{display:flex;align-items:center;gap:6px;}
+  .fcard .fc-loc{flex:1;text-align:center;font-size:21px;font-weight:800;line-height:1.2;}
+  .fcard .fc-loc b{display:block;font-size:12px;font-weight:600;opacity:.9;margin-top:2px;}
+  .fcard .fc-fly{flex:1;text-align:center;font-size:17px;opacity:.9;}
+  .fcard .fc-fly i{display:block;font-style:normal;font-size:11px;font-weight:400;opacity:.9;margin-top:2px;}
+  .fcard .fc-time{margin-top:9px;font-size:12.5px;opacity:.95;text-align:center;}
+  .fcard .fc-note{margin-top:7px;font-size:12px;background:rgba(255,255,255,.14);border-radius:7px;padding:5px 10px;text-align:center;font-weight:600;}
+  @media (max-width:640px){.fp-row{grid-template-columns:1fr;}}
+
+  /* ===== 住宿与路线 ===== */
+  .stay-panel{background:var(--card);border:1px solid var(--blue-line);border-left:6px solid var(--blue);border-radius:14px;padding:18px 22px;margin-bottom:22px;box-shadow:0 3px 10px rgba(15,61,115,.05);}
+  .stay-panel h3{font-size:17px;color:var(--blue-deep);margin-bottom:10px;}
+  .addr{font-size:13.5px;background:var(--blue-bg);border-radius:9px;padding:10px 14px;margin-bottom:14px;color:var(--blue-deep);line-height:1.7;}
+  .route-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .route-box{border:1px dashed var(--blue-line);border-radius:11px;padding:12px 15px;}
+  .route-box h5{font-size:14px;color:var(--blue-deep);margin-bottom:8px;}
+  .route-box p{font-size:13.5px;line-height:1.7;}
+  .route-box .rn{display:inline-block;background:var(--blue-deep);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:1px 8px;margin-right:6px;vertical-align:1px;}
+  .route-box .fare{margin-top:8px;font-size:12.5px;color:var(--ink2);background:var(--page);border-radius:7px;padding:6px 10px;}
+  .nearby{margin-top:14px;font-size:13px;color:var(--ink2);line-height:1.75;}
+  .nearby b{color:var(--blue-deep);}
+  @media (max-width:640px){.route-grid{grid-template-columns:1fr;}}
+
+  /* ===== 可视化组件 ===== */
+  .prog-flex{display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+  .ring{position:relative;width:110px;height:110px;flex:0 0 110px;}
+  .ring svg{display:block;transform:rotate(-90deg);}
+  .ring .rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring .rv span{font-size:23px;font-weight:800;color:var(--blue-deep);line-height:1.1;}
+  .ring .rv small{font-size:10.5px;color:var(--ink2);}
+  .prog-main{flex:1;min-width:280px;}
+  .prog-wrap .btns{margin-top:0;flex-direction:column;gap:8px;}
+  .chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .chips-row span{font-size:11.5px;background:var(--blue-bg);color:var(--blue-deep);border-radius:7px;padding:4px 10px;font-weight:600;}
+  .h-meta #dday{font-size:26px;color:#FFD166;padding:0 2px;}
+  .h-meta #dhour{opacity:.92;font-size:13px;}
+
+  .mini{display:flex;align-items:center;gap:9px;margin:-4px 0 10px;}
+  .mini .mb{flex:1;height:5px;background:#E6EDF6;border-radius:4px;overflow:hidden;}
+  .mini .mb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#3E8BD8);border-radius:4px;transition:width .3s;}
+  .mini .mn{font-size:11px;color:var(--ink2);font-weight:700;white-space:nowrap;}
+
+  /* 行程时间轴 */
+  .tl-panel{background:var(--card);border:1px solid var(--blue-line);border-left:6px solid var(--blue);border-radius:14px;padding:18px 22px;margin-bottom:22px;box-shadow:0 3px 10px rgba(15,61,115,.05);}
+  .tl-panel h3{font-size:17px;color:var(--blue-deep);margin-bottom:12px;}
+  .tl-panel .tl-cap{font-size:12px;color:var(--ink2);font-weight:400;margin-left:6px;}
+  .tl-legend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:12px;}
+  .tl-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+  .cb-flight{background:#0F3D73;} .cb-trans{background:#3E8BD8;} .cb-fun{background:#2FA44F;}
+  .cb-shop{background:#D97706;} .cb-eat{background:#E0526E;} .cb-free{background:#8A97A8;} .cb-air{background:#5B21B6;}
+  .tl-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .tl-day{flex:0 0 66px;font-size:12px;font-weight:800;color:var(--blue-deep);line-height:1.3;}
+  .tl-day small{display:block;font-weight:500;color:var(--ink2);}
+  .tl-track{flex:1;position:relative;height:30px;background:var(--page);border-radius:8px;}
+  .tl-blk{position:absolute;top:3px;height:24px;border-radius:6px;color:#fff;font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 4px;}
+  .tl-blk:hover{filter:brightness(1.12);}
+  .tl-axis{position:relative;height:15px;margin:3px 0 0 76px;font-size:10.5px;color:var(--ink3);}
+  .tl-axis span{position:absolute;transform:translateX(-50%);}
+  .tl-axis span.a0{transform:none;}
+  .tl-axis span.a1{transform:translateX(-100%);}
+
+  /* 路线步骤图 */
+  .steps{display:flex;margin-top:13px;}
+  .step{flex:1;position:relative;padding-top:15px;text-align:center;min-width:0;}
+  .step .dot{position:absolute;top:0;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--blue-bg);}
+  .step:not(:last-child)::after{content:'';position:absolute;top:5px;left:calc(50% + 9px);width:calc(100% - 18px);height:2px;background:var(--blue-line);}
+  .step .st{font-size:10.5px;color:var(--ink2);line-height:1.35;display:block;}
+  .step .st b{display:block;font-size:12px;color:var(--blue-deep);}
+
+  /* 预算条形图 */
+  .bwrap{margin-top:2px;}
+  .bbar{margin-bottom:9px;}
+  .bbar .bt{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:3px;}
+  .bbar .bt b{color:var(--blue-deep);}
+  .bbar .bb{height:13px;background:#E6EDF6;border-radius:5px;overflow:hidden;}
+  .bbar .bb i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--blue-deep),var(--blue));min-width:5px;}
+  .bbar.total .bb{height:16px;}
+
+  /* 汇率换算器 */
+  .cv{margin-top:11px;}
+  .cv-row{display:flex;gap:7px;align-items:center;}
+  .cv-row input{flex:1;min-width:0;padding:7px 9px;border:1.5px solid var(--blue-line);border-radius:8px;font-size:14px;font-weight:700;color:var(--blue-deep);background:#fff;}
+  .cv-row input:focus{outline:none;border-color:var(--blue);}
+  .cv-row .cv-eq{color:var(--blue);font-weight:800;flex:0 0 auto;}
+  .qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .qchips span{cursor:pointer;font-size:11px;background:var(--blue-bg);color:var(--blue-deep);border-radius:6px;padding:2px 8px;font-weight:700;transition:.15s;}
+  .qchips span:hover{background:var(--blue);color:#fff;}
+
+  @media (max-width:640px){.steps{flex-wrap:wrap;gap:8px 0;}.step{flex:0 0 33%;}}
+
+  /* ===== 时间线卡片 ===== */
+  .phase{display:flex;gap:16px;align-items:stretch;margin-bottom:20px;}
+  .phase-tab{flex:0 0 118px;background:var(--blue-deep);color:#fff;border-radius:14px;padding:16px 12px;text-align:center;align-self:flex-start;}
+  .phase-tab.p0{background:#B3261E;} .phase-tab.p1{background:#C2410C;} .phase-tab.p2{background:var(--blue-deep);}
+  .phase-tab.p3{background:#12695C;} .phase-tab.p4{background:#5B21B6;}
+  .phase-tab .d1{font-size:21px;font-weight:800;letter-spacing:1px;}
+  .phase-tab .d2{font-size:12px;opacity:.9;margin-top:3px;}
+  .phase-tab .d3{font-size:12px;margin-top:8px;background:rgba(255,255,255,.16);border-radius:6px;padding:3px 6px;}
+  .phase-card{flex:1;background:var(--card);border:1px solid var(--blue-line);border-radius:14px;padding:18px 22px;box-shadow:0 3px 10px rgba(15,61,115,.05);}
+  .phase-card h3{font-size:17px;color:var(--blue-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .phase-card h3 .n{background:var(--blue-bg);color:var(--blue);font-size:12px;font-weight:700;border-radius:6px;padding:2px 9px;}
+  ul.cl{list-style:none;}
+  ul.cl li{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:9px;font-size:14.5px;transition:background .15s;}
+  ul.cl li:hover{background:var(--blue-bg);}
+  ul.cl li input[type=checkbox]{flex:0 0 18px;height:18px;margin-top:4px;accent-color:var(--blue);cursor:pointer;}
+  ul.cl li label{cursor:pointer;flex:1;}
+  ul.cl li.urgent label b{color:var(--red);}
+  ul.cl li.done label{text-decoration:line-through;color:var(--ink3);}
+  ul.cl li .tag{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:5px;padding:2px 8px;margin-top:3px;}
+  .tag-r{background:#FDEBEC;color:var(--red);}
+  .tag-g{background:#13A10E1a;color:var(--green);background:rgba(47,164,79,.12);}
+  .tag-a{background:#FEF3E2;color:#B45309;}
+  .sub{color:var(--ink2);font-size:13px;}
+
+  /* ===== 信息卡 ===== */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px;}
+  .info{background:var(--card);border:1px solid var(--blue-line);border-top:4px solid var(--blue);border-radius:12px;padding:16px 18px;box-shadow:0 3px 10px rgba(15,61,115,.05);}
+  .info h4{font-size:15px;color:var(--blue-deep);margin-bottom:10px;}
+  .info table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .info td{padding:5px 4px;border-bottom:1px dashed #E4EBF3;color:var(--ink);}
+  .info tr:last-child td{border-bottom:none;}
+  .info td:last-child{text-align:right;font-weight:600;color:var(--blue-deep);white-space:nowrap;}
+  .info.tip{border-top-color:var(--amber);}
+  .info.tip h4{color:#B45309;}
+  .itinerary{font-size:13.5px;}
+  .itinerary .day{display:flex;gap:10px;margin-bottom:10px;}
+  .itinerary .dn{flex:0 0 34px;height:34px;background:var(--blue-bg);color:var(--blue-deep);border-radius:9px;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;}
+  .itinerary .dn span{font-size:10px;font-weight:500;}
+  .itinerary .dt b{color:var(--blue-deep);}
+  .pnote{font-size:12.5px;color:var(--ink2);margin-top:10px;background:var(--blue-bg);border-radius:8px;padding:8px 12px;}
+
+  /* ===== 购物攻略 ===== */
+  .shop-panel{background:var(--card);border:1px solid var(--blue-line);border-left:6px solid var(--amber);border-radius:14px;padding:18px 22px;margin-top:22px;box-shadow:0 3px 10px rgba(15,61,115,.05);}
+  .shop-panel h3{font-size:17px;color:var(--blue-deep);margin-bottom:12px;}
+  .shop-panel h3 .sp-cap{font-size:12px;color:var(--ink2);font-weight:400;margin-left:6px;}
+  .shop-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .shop-col{border:1px dashed var(--blue-line);border-radius:11px;padding:13px 15px;background:#fff;}
+  .shop-col h4{font-size:14px;color:var(--blue-deep);margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--blue-bg);}
+  .shop-col ul{list-style:none;}
+  .shop-col li{font-size:12.5px;line-height:1.65;color:var(--ink);padding:4px 0;border-bottom:1px dotted #EDF2F8;}
+  .shop-col li:last-child{border-bottom:none;}
+  .shop-col li b{color:var(--blue-deep);}
+  .shop-col .sprice{color:var(--amber);font-weight:700;}
+  .shop-route{margin-top:14px;font-size:12.5px;color:var(--ink2);background:var(--page);border-radius:8px;padding:10px 14px;line-height:1.8;}
+  .shop-route b{color:var(--blue-deep);}
+  .shop-route .rr{color:var(--red);font-weight:700;}
+  @media (max-width:860px){.shop-grid4{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.shop-grid4{grid-template-columns:1fr;}}
+
+  footer{margin-top:30px;text-align:center;color:var(--ink3);font-size:12.5px;}
+  footer .wrap{border-top:1px solid var(--blue-line);padding-top:16px;}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr 1fr;}
+    .phase{flex-direction:column;}
+    .phase-tab{flex:auto;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 16px;}
+    .phase-tab .d3{margin-top:0;margin-left:auto;}
+  }
+  @media (max-width:560px){.grid{grid-template-columns:1fr;}}
+
+  @media print{
+    body{background:#fff;padding:0;}
+    .btns{display:none;}
+    .phase-card,.info,.tl-panel,.stay-panel,.flight-panel,.route-box{box-shadow:none;break-inside:avoid;}
+    header{background:#0F3D73!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    ul.cl li input{appearance:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="h-title">首尔 4 日 · 行前清单看板</div>
+      <div class="h-sub"><b>12/11 KE888 出发</b><b>12/14 KE891 返程</b>纯度假 · 大韩航空 · 住梨大（이대）商圈 · 已持有效签证</div>
+    </div>
+    <div class="h-meta">
+      <div id="today">数据核验日 2026-12-08</div>
+      <div>距出发 <b id="dday">--</b> 天 <span id="dhour"></span>· 时差 +1 小时</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="prog-wrap">
+    <div class="prog-flex">
+      <div class="ring">
+        <svg width="110" height="110" viewBox="0 0 120 120">
+          <defs><linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E5AA8"/><stop offset="100%" stop-color="#3E8BD8"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#E6EDF6" stroke-width="11"/>
+          <circle id="ringfg" cx="60" cy="60" r="52" fill="none" stroke="url(#gradRing)" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" style="transition:stroke-dashoffset .4s;"/>
+        </svg>
+        <div class="rv"><span id="ringpct">0%</span><small>完成率</small></div>
+      </div>
+      <div class="prog-main">
+        <div class="prog-row">
+          <span>行前准备 <b id="pdone">0</b> / <span id="ptotal">0</span> 项已完成</span>
+          <span id="pct" style="font-weight:700;color:var(--blue);">0%</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="pfill"></div></div>
+        <div class="chips-row">
+          <span>✈ KE888 <b>12/11 14:00</b> 浦东T1 → 仁川T2</span>
+          <span>🛫 KE891 <b>12/14 19:00</b> 仁川T2 → 浦东T1</span>
+          <span>🏠 梨大民宿 · 이화여대7길 20-5 3층</span>
+          <a href="guide.html" style="background:#0F3D73;color:#fff;text-decoration:none;font-size:11.5px;border-radius:7px;padding:4px 10px;font-weight:700;">&#128214; 冬季攻略版</a>
+        </div>
+      </div>
+      <div class="btns">
+        <button onclick="window.print()">&#128424; 打印清单</button>
+        <button onclick="resetAll()" class="warn">&#8635; 重置勾选</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert">
+    <b>三个最容易翻车的点：</b>
+    <ul>
+      <li><b>单位报备</b>——因私出国（境）审批/护照取用今天就确认，这个流程走不完机票白买</li>
+      <li><b>电子入境卡（e-Arrival Card）</b>——只能在<b>出发前 3 天内</b>在线申报（建议 12/9 或 12/10 填），填早就失效，并认准免费官方渠道</li>
+      <li><b>充电宝</b>——无 3C 标识禁止登机；额定能量 ≤100Wh、限带 2 块、只能随身</li>
+    </ul>
+  </div>
+
+  <!-- ============ 航班信息 ============ -->
+  <div class="flight-panel">
+    <div class="fp-title">&#9992;&#65039; 航班已锁定 · 大韩航空 KE888 / KE891（时刻以航司当日通知为准）</div>
+    <div class="fp-row">
+      <div class="fcard">
+        <div class="fc-head"><span class="fc-no">KE888</span><span class="fc-date">12/11 周五 · 去程 · 波音787</span></div>
+        <div class="fc-route">
+          <div class="fc-loc">14:00<b>浦东 T1</b></div>
+          <div class="fc-fly">&#9992;<i>约 2h10m</i></div>
+          <div class="fc-loc">17:10<b>仁川 T2</b></div>
+        </div>
+        <div class="fc-time">北京时间起飞 → 韩国时间落地（+1h），晚上到民宿还能吃上热饭</div>
+        <div class="fc-note">上午可上半天班 · 11:30 前到浦东 T1 值机</div>
+      </div>
+      <div class="fcard">
+        <div class="fc-head"><span class="fc-no">KE891</span><span class="fc-date">12/14 周一 · 回程 · 空客321</span></div>
+        <div class="fc-route">
+          <div class="fc-loc">19:00<b>仁川 T2</b></div>
+          <div class="fc-fly">&#9992;<i>约 1h25m</i></div>
+          <div class="fc-loc">20:25<b>浦东 T1</b></div>
+        </div>
+        <div class="fc-time">韩国时间起飞 → 北京时间落地，约 23:00 到家，周二正常上班</div>
+        <div class="fc-note">14:40 从民宿出发 · 16:10 前到仁川 T2（留足退税+提货时间）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 住宿与路线 ============ -->
+  <div class="stay-panel">
+    <h3>&#127968; 民宿位置 · 梨花女子大学商圈（이대·大岘洞）</h3>
+    <div class="addr"><b>서울 서대문구 이화여대7길 20-5, 3층（03766）</b>｜西大门区 · 最近站：地铁<b>2号线梨大站（이대역）</b>步行约 5-8 分钟｜出站用 Naver Map 搜韩文地址「이화여대7길 20-5」直接导到门口，把这个地址截图存手机，给司机看也用这张</div>
+    <div class="route-grid">
+      <div class="route-box">
+        <h5><span class="rn">去程 12/11</span>仁川 T2 → 民宿（地铁全程约 80 分钟）</h5>
+        <p>约 18:15 上车：T2 地下<b>AREX 一般列车（各停）→ 弘大入口站</b>（约 1 小时）→ 换 <b>2号线坐 2 站 → 梨大站</b>下车 → 步行到民宿，<b>20:00 前后到家</b></p>
+        <div class="fare">全程约 ₩4,500/人（T-money）≈ 23 元。周五晚高峰 2 号线略挤，行李多就在弘大出站打车直达民宿（约 1.5km，₩5,000-6,000）</div>
+        <div class="steps">
+          <div class="step"><span class="dot"></span><span class="st"><b>17:10</b>仁川T2落地</span></div>
+          <div class="step"><span class="dot"></span><span class="st"><b>~18:15</b>入境取行李上车</span></div>
+          <div class="step"><span class="dot"></span><span class="st"><b>~19:30</b>AREX至弘大入口</span></div>
+          <div class="step"><span class="dot"></span><span class="st"><b>~19:45</b>2号线2站至梨大</span></div>
+          <div class="step"><span class="dot"></span><span class="st"><b>20:00</b>步行到民宿</span></div>
+        </div>
+      </div>
+      <div class="route-box">
+        <h5><span class="rn">回程 12/14</span>民宿 → 仁川 T2（倒排时间）</h5>
+        <p><b>14:40 出门</b>→ 梨大站 2号线（2站）→ 弘大入口换 AREX（15:10 前后）→ <b>16:10 前到 T2</b> → 值机 + 退税 + 17:00 前免税提货</p>
+        <div class="fare">地铁 ~₩4,500/人；打车全程约 1 小时 ₩70,000-90,000（用 Kakao T 叫车）。晚上起飞，白天不寄包放心逛</div>
+        <div class="steps">
+          <div class="step"><span class="dot"></span><span class="st"><b>14:40</b>从民宿出发</span></div>
+          <div class="step"><span class="dot"></span><span class="st"><b>14:47</b>梨大站上2号线</span></div>
+          <div class="step"><span class="dot"></span><span class="st"><b>~15:10</b>弘大换AREX</span></div>
+          <div class="step"><span class="dot"></span><span class="st"><b>16:10</b>到T2值机退税</span></div>
+          <div class="step"><span class="dot"></span><span class="st"><b>19:00</b>KE891起飞</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="nearby"><b>从民宿出发怎么玩（全在 2 号线沿线）：</b>新村美食街 1 站｜弘大 2 站｜明洞·乙支路 4 站｜东大门 DDP 7 站，全程不换乘；景福宫 2号线乙支路3街换3号线约 30 分；南山塔打车约 15 分钟。楼下梨大时尚街本身就是年轻女装零售集散地（Olive Young、美妆、小店女装），给女朋友看货出民宿就是商圈</div>
+  </div>
+
+  <!-- ============ 阶段1 ============ -->
+  <div class="phase">
+    <div class="phase-tab p0">
+      <div class="d1">12/8</div>
+      <div class="d2">今天（周二）</div>
+      <div class="d3">生死件</div>
+    </div>
+    <div class="phase-card">
+      <h3><span class="n">阶段 1</span>今天必须办掉的</h3>
+      <ul class="cl">
+        <li class="urgent"><input type="checkbox" id="c11"><label for="c11"><b>单位因私出国（境）报备</b>：确认是否需事前审批、护照是否集中保管（要取用）。<span class="sub">回国后按规销假归还</span></label><span class="tag tag-r">必办</span></li>
+        <li><input type="checkbox" id="c12"><label for="c12">核对电子客票：KE888（12/11）/ KE891（12/14）日期正确、乘机人姓名与护照拼音一致；查清票上<b>行李额</b>（大韩航空经济舱中国线通常托运 23kg/人，以票为准）</label><span class="tag tag-g">票已定</span></li>
+        <li><input type="checkbox" id="c13"><label for="c13">住宿已订：<b>梨大商圈民宿 3 晚（12/11-13）</b>，이화여대7길 20-5 · 3층，梨大站步行 5-8 分钟；收到确认邮件后核对<b>入住方式（自助 PIN 码/密码锁）</b>、退房时间、行李寄存</label><span class="tag tag-g">已订</span></li>
+        <li><input type="checkbox" id="c14"><label for="c14">下单韩国 eSIM 流量包（覆盖 12/11-14，扫码即装）</label></li>
+        <li><input type="checkbox" id="c15"><label for="c15">手机营业厅开通国际漫游（兜底收短信验证码）</label></li>
+        <li class="urgent"><input type="checkbox" id="c16"><label for="c16">银行 APP 预约换韩元：约 <b>20-30 万韩元/人</b>（1000-1500 元），指定网点明后天取</label><span class="tag tag-r">有窗口</span></li>
+        <li><input type="checkbox" id="c17"><label for="c17">投保旅游险：含门诊住院 + 航班延误（12 月首尔偶有大雪备降）</label></li>
+        <li class="urgent"><input type="checkbox" id="c18"><label for="c18"><b>打印电子签证确认书 2 份</b>（2026 年起韩国全面电子签，入境要随身出示）+ 护照首页拍照存云端</label><span class="tag tag-r">必带</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 阶段2 ============ -->
+  <div class="phase">
+    <div class="phase-tab p1">
+      <div class="d1">12/9-10</div>
+      <div class="d2">周三 至 周四</div>
+      <div class="d3">筹备件</div>
+    </div>
+    <div class="phase-card">
+      <h3><span class="n">阶段 2</span>出发前 48 小时清单</h3>
+      <ul class="cl">
+        <li><input type="checkbox" id="c21"><label for="c21">银行取韩元现金，分两处放（随身包 + 行李箱）</label></li>
+        <li class="urgent"><input type="checkbox" id="c22"><label for="c22"><b>填报电子入境卡</b>（e-Arrival Card）：官方唯一入口 <b>e-arrivalcard.go.kr</b>（免费、有中文界面，要付款的都是钓鱼站）；国内打不开就<b>落地连机场 WiFi 再填</b>（12/11 当天填仍合规，凭护照照片页自动识别 3 分钟搞定）；确认页截图留存。<span class="sub">持签证入境无需 K-ETA · 字段照抄下方“速填卡”</span></label><span class="tag tag-r">限时窗</span></li>
+        <li><input type="checkbox" id="c23"><label for="c23">装 + 注册 App：Naver Map（导航）、Papago（拍照翻译）、Kakao T（打车）、乐天/新罗免税店 APP（常有线上专享价）</label></li>
+        <li><input type="checkbox" id="c24"><label for="c24">银行卡准备：Visa/万事达为主、银联备用；开通境外支付短信提醒</label></li>
+        <li><input type="checkbox" id="c25"><label for="c25">充电宝检查：3C 标识清晰、≤100Wh、最多 2 块、只能随身</label></li>
+        <li><input type="checkbox" id="c26"><label for="c26">找 2 个欧标圆头转换插头（韩国 220V 双圆孔，国标扁插插不进）</label></li>
+        <li><input type="checkbox" id="c27"><label for="c27">行李：羽绒服、毛衣/抓绒、加绒裤、保暖内衣、帽子围巾手套、润肤霜 + 唇膏（干冷）、保温杯、常用药<span class="sub">（注意：新康泰克等含伪麻黄碱的感冒药韩国管制，别带）</span></label></li>
+        <li><input type="checkbox" id="c28"><label for="c28">家里收尾：亿陶装修对账/验收节点顺延告知、女儿及家人安排妥当、浇花、水电燃气检查</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 阶段3 ============ -->
+  <div class="phase">
+    <div class="phase-tab p2">
+      <div class="d1">12/11</div>
+      <div class="d2">周五出发日</div>
+      <div class="d3">出门件</div>
+    </div>
+    <div class="phase-card">
+      <h3><span class="n">阶段 3</span>出门前最后检查</h3>
+      <ul class="cl">
+        <li><input type="checkbox" id="c31"><label for="c31">随身包：护照 + 电子签打印件 + 手机 + 充电宝 + 转换插头 + 韩元现金</label></li>
+        <li><input type="checkbox" id="c32"><label for="c32">现金限额自查：人民币 ≤2 万、外币 ≤ 等值 5000 美元，无需申报；韩国入境超 1 万美元等值要申报</label></li>
+        <li><input type="checkbox" id="c33"><label for="c33">大瓶化妆品/液体装托运箱，随身过安检的液体单瓶 ≤100ml</label></li>
+        <li><input type="checkbox" id="c34"><label for="c34"><b>KE888 14:00 起飞 · 明日星城出发方案</b>：<b>9:00-9:15 打车出门</b>（中华路868弄 → 浦东T1，约 45km/早高峰 70-80 分钟/约 170-200 元）；KE 柜台 <b>11:00 开（13:00 停办）</b>；在线值机窗口 12/9 14:00 已开——官网“值机”标签 → 预订号 + 12/11 + 姓名拼音（仅锁座，登机牌仍到柜台领）；落地手机调 +1 小时</label></li>
+        <li><input type="checkbox" id="c35"><label for="c35"><b>龙腾权益出码确认（无需领取）</b>：工行 APP 权益中心直接显示龙腾电子凭证二维码，出示即用；顺手在龙腾出行 APP/小程序搜「上海浦东」预览 T1 国际各厅位置。<span class="sub">客服：龙腾 400-882-1111 · 工行 95588</span></label><span class="tag tag-a">已确认</span></li>
+        <li><input type="checkbox" id="c36"><label for="c36"><b>贵宾厅午餐 · 双厅策略（T1 国际）</b>：优先试<b>东航 36 号贵宾室</b>（东航自营、餐食品质高一档、有现做档口，龙腾网络在列；高峰期前台若限流/只收东航两舱就转身走）→ 备选<b>39 号头等舱休息室</b>（机场自营、龙腾标准厅，自助热食稳定，市场价 314 元/2h，18 号登机口附近）；核销出示龙腾二维码 + 登机牌；<b>13:15 出厅</b>，步行 5-10 分钟到 23 号登机口，顺路 19-30 号口 4 家免税店</label><span class="tag tag-a">当日主用</span></li>
+        <li><input type="checkbox" id="c37"><label for="c37"><b>CIP 快速安检（可选）</b>：工行 APP 权益页扫一眼有无「CIP / 快速安检 / 要客通」字样——有就在 T1 国际安检区旁的 CIP 专用通道出示电子凭证走快速通道；权益若只含休息室，可在龙腾 APP 浦东页面看「快速安检」能否兑换/单买；明早 E 岛值完机先看安检区人流，排队长再启用，不排就正常走</label><span class="tag tag-a">弹性</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 阶段4 ============ -->
+  <div class="phase">
+    <div class="phase-tab p3">
+      <div class="d1">落地</div>
+      <div class="d2">首尔入境</div>
+      <div class="d3">通关件</div>
+    </div>
+    <div class="phase-card">
+      <h3><span class="n">阶段 4</span>落地首尔</h3>
+      <ul class="cl">
+        <li><input type="checkbox" id="c41"><label for="c41">入境走自助/人工通道（录指纹），出示电子签确认书；电子入境卡已填就无需手填</label></li>
+        <li><input type="checkbox" id="c42"><label for="c42">便利店（CU/GS25）买 T-money 交通卡，先充 2 万韩元</label></li>
+        <li><input type="checkbox" id="c43"><label for="c43">机场进市区（回民宿）：仁川 <b>T2</b> 地下 AREX 一般列车 → <b>弘大入口站换 2号线（2站）→ 梨大站</b>，步行 5-8 分钟到民宿；行李多/晚高峰可在弘大出站打车（1.5km，₩5,000-6,000）；深夜到才需要 N6000 机场巴士</label></li>
+        <li><input type="checkbox" id="c44"><label for="c44">打车用 Kakao T（首尔出租车起步约 4800 韩元，深夜加价）</label></li>
+        <li><input type="checkbox" id="c45"><label for="c45">轻症就医去社区诊所（의원），大医院急诊很贵；紧急电话 112 警察 / 119 急救</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 阶段5 ============ -->
+  <div class="phase">
+    <div class="phase-tab p4">
+      <div class="d1">12/14</div>
+      <div class="d2">周一返程</div>
+      <div class="d3">回程件</div>
+    </div>
+    <div class="phase-card">
+      <h3><span class="n">阶段 5</span>回程 KE891 · 仁川 T2 19:00 起飞</h3>
+      <ul class="cl">
+        <li class="urgent"><input type="checkbox" id="c51"><label for="c51"><b>14:40 从民宿出发</b>（梨大站→弘大入口→AREX 各停），<b>16:10 前到仁川 T2</b>；退税单先过海关自助机核验，再到退税柜台拿钱</label><span class="tag tag-r">倒排</span></li>
+        <li><input type="checkbox" id="c52"><label for="c52">免税店 APP 下单商品：<b>17:00 前</b>（起飞前 2 小时）到 T2 提货口提货 —— 乐天/新罗在大韩航空所在的 T2 均有提货专柜</label></li>
+        <li><input type="checkbox" id="c53"><label for="c53">入境上海：境外购物免税额 5000 元/人 + 口岸免税店 3000 元/人，化妆品超量是抽查重点，超额主动申报</label></li>
+        <li><input type="checkbox" id="c54"><label for="c54">KE891 20:25 落地浦东 T1（北京时间），约 23:00 到家：护照放回单位集中保管（如适用）、销假，周二正常上班</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 行程时间轴 ============ -->
+  <div class="tl-panel">
+    <h3>&#9203; 四天行程时间轴 <span class="tl-cap">横轴 07:00 → 24:00 · 时段弹性调整 · 鼠标悬停看详情</span></h3>
+    <div class="tl-legend">
+      <span><i class="cb-flight"></i>航班</span><span><i class="cb-trans"></i>交通</span><span><i class="cb-fun"></i>游玩</span><span><i class="cb-shop"></i>购物</span><span><i class="cb-eat"></i>餐饮</span><span><i class="cb-air"></i>机场流程</span><span><i class="cb-free"></i>机动</span>
+    </div>
+    <div class="tl-row"><div class="tl-day">D1 12/11<small>周五 · 落地日</small></div><div class="tl-track">
+      <div class="tl-blk cb-flight" style="left:41.18%;width:18.63%" title="KE888 浦东T1 14:00 → 仁川T2 17:10">✈ KE888</div>
+      <div class="tl-blk cb-trans" style="left:59.8%;width:6.37%" title="入境审查+提取行李 17:10-18:15">入境</div>
+      <div class="tl-blk cb-trans" style="left:66.18%;width:10.29%" title="AREX各停至弘大入口，换2号线2站至梨大 18:15-20:00">AREX+2号线</div>
+      <div class="tl-blk cb-eat" style="left:76.47%;width:5.88%" title="新村/梨大时尚街晚餐 20:00-21:00">晚餐</div>
+      <div class="tl-blk cb-fun" style="left:82.35%;width:11.76%" title="可选：南山首尔塔夜景（打车约15分钟，缆车约23:00收班）">南山塔(选)</div>
+    </div></div>
+    <div class="tl-row"><div class="tl-day">D2 12/12<small>周六 · 古宫日</small></div><div class="tl-track">
+      <div class="tl-blk cb-trans" style="left:11.76%;width:5.88%" title="2号线乙支路3街换3号线，约30分钟">地铁</div>
+      <div class="tl-blk cb-fun" style="left:17.65%;width:11.76%" title="景福宫 10:00 换岗仪式">景福宫·换岗</div>
+      <div class="tl-blk cb-fun" style="left:29.41%;width:11.76%" title="北村韩屋村+仁寺洞（含午餐）">北村·仁寺洞</div>
+      <div class="tl-blk cb-shop" style="left:41.18%;width:17.65%" title="新世界百货（明洞店）或广藏市场小吃">新世界/广藏市场</div>
+      <div class="tl-blk cb-eat" style="left:58.82%;width:11.76%" title="明洞一带晚餐">晚餐</div>
+      <div class="tl-blk cb-fun" style="left:70.59%;width:11.76%" title="清溪川冬季星光灯饰">清溪川灯饰</div>
+      <div class="tl-blk cb-trans" style="left:82.35%;width:3.92%" title="2号线回民宿">回</div>
+    </div></div>
+    <div class="tl-row"><div class="tl-day">D3 12/13<small>周日 · 郊游日</small></div><div class="tl-track">
+      <div class="tl-blk cb-trans" style="left:5.88%;width:5.88%" title="出发集合（一日团常设弘大上车点）">出发</div>
+      <div class="tl-blk cb-fun" style="left:11.76%;width:52.95%" title="A. 乐天世界圣诞季（室内为主） 或 B. 南怡岛+晨静树木园五色星光庭园">乐天世界 / 南怡岛+晨静灯光节</div>
+      <div class="tl-blk cb-eat" style="left:64.71%;width:8.82%" title="返回首尔后晚餐">晚餐</div>
+      <div class="tl-blk cb-free" style="left:73.53%;width:14.71%" title="弘大/新村夜逛，机动安排">弘大夜逛(机动)</div>
+    </div></div>
+    <div class="tl-row"><div class="tl-day">D4 12/14<small>周一 · 回程日</small></div><div class="tl-track">
+      <div class="tl-blk cb-shop" style="left:11.76%;width:17.65%" title="梨大时尚街+Olive Young，楼下即商圈">梨大时尚街+OY</div>
+      <div class="tl-blk cb-shop" style="left:29.41%;width:10.29%" title="可选：2号线4站直达明洞扫尾">明洞(选)</div>
+      <div class="tl-blk cb-trans" style="left:39.71%;width:5.39%" title="回民宿取寄存行李">取行李</div>
+      <div class="tl-blk cb-trans" style="left:45.1%;width:8.82%" title="梨大站→弘大入口→AREX各停→仁川T2">地铁赴T2</div>
+      <div class="tl-blk cb-air" style="left:53.92%;width:5.49%" title="16:10前到T2：值机+退税+免税提货（17:00前）">值机·退税</div>
+      <div class="tl-blk cb-shop" style="left:59.41%;width:11.18%" title="T2免税店扫尾候机">免税店·候机</div>
+      <div class="tl-blk cb-flight" style="left:70.59%;width:8.33%" title="KE891 仁川T2 19:00 → 浦东T1 20:25">✈ KE891</div>
+    </div></div>
+    <div class="tl-axis"><span class="a0" style="left:0%">07:00</span><span style="left:17.65%">10:00</span><span style="left:35.29%">13:00</span><span style="left:52.94%">16:00</span><span style="left:70.59%">19:00</span><span style="left:88.24%">22:00</span><span class="a1" style="left:100%">24:00</span></div>
+  </div>
+
+  <!-- ============ 信息卡 ============ -->
+  <div class="grid">
+    <div class="info">
+      <h4>&#4656; 汇率速算（12/8 中间价）</h4>
+      <table>
+        <tr><td>1 元人民币</td><td>≈ 198 韩元</td></tr>
+        <tr><td>1 万韩元</td><td>≈ 50.5 元</td></tr>
+        <tr><td>地铁起步价（1250 韩元）</td><td>≈ 6.3 元</td></tr>
+        <tr><td>便利店便当（约 5000 韩元）</td><td>≈ 25 元</td></tr>
+        <tr><td>烤肉人均（约 2 万韩元）</td><td>≈ 100 元</td></tr>
+        <tr><td>出租车起步（4800 韩元）</td><td>≈ 24 元</td></tr>
+      </table>
+      <div class="cv">
+        <div class="cv-row">
+          <input type="text" id="cnyIn" placeholder="¥ 输人民币" inputmode="decimal">
+          <span class="cv-eq">&#8646;</span>
+          <input type="text" id="krwIn" placeholder="₩ 输韩元" inputmode="decimal">
+        </div>
+        <div class="qchips">
+          <span onclick="fillCny(100)">&#165;100</span><span onclick="fillCny(500)">&#165;500</span><span onclick="fillCny(1000)">&#165;1000</span><span onclick="fillKrw(10000)">&#8361;1万</span><span onclick="fillKrw(50000)">&#8361;5万</span><span onclick="fillKrw(100000)">&#8361;10万</span>
+        </div>
+      </div>
+      <div class="pnote">换算按 1:198 估算；刷卡按当天银联/卡组织汇率，小额刷多了手续费不划算，几十元以下的用现金。</div>
+    </div>
+
+    <div class="info tip">
+      <h4>&#9728;&#65039; 天气与穿衣</h4>
+      <table>
+        <tr><td>首尔 12/11-14 最高</td><td>1 ~ 4℃</td></tr>
+        <tr><td>最低</td><td>-7 ~ -3℃</td></tr>
+        <tr><td>体感</td><td>干冷、风大、偶小雪</td></tr>
+        <tr><td>标准穿法</td><td>羽绒+毛衣+加绒裤</td></tr>
+        <tr><td>别忘</td><td>帽子围巾手套</td></tr>
+        <tr><td>室内暖气很足</td><td>外厚内薄好穿脱</td></tr>
+      </table>
+      <div class="pnote">润肤霜 + 润唇膏必带，暖气房干燥；手机低温掉电快，充电宝随身保命。</div>
+    </div>
+
+    <div class="info">
+      <h4>&#128680; 救命号码</h4>
+      <table>
+        <tr><td>韩国报警</td><td>112</td></tr>
+        <tr><td>韩国急救/火警</td><td>119</td></tr>
+        <tr><td>外交部全球领保热线</td><td>+86-10-12308</td></tr>
+        <tr><td>驻韩使馆领保</td><td>见"中国领事"APP</td></tr>
+        <tr><td>出租车/翻译求助</td><td>1330 韩国旅游热线</td></tr>
+        <tr><td>免税店提货截止</td><td>起飞前 2 小时</td></tr>
+      </table>
+      <div class="pnote">1330 有中文服务，问路、订位、投诉都能打。存进手机。</div>
+    </div>
+
+    <div class="info" style="grid-column:span 2;">
+      <h4>&#128197; 4 天行程建议（12 月冬季版）</h4>
+      <div class="itinerary">
+        <div class="day"><div class="dn">D1<span>12/11五</span></div><div class="dt"><b>KE888 17:10 落地 + 晚间轻行程</b>：约 18:15 出关 → AREX 各停 → 弘大换 2号线 → <b>20:00 前后到梨大民宿</b>放行李 → 新村/梨大时尚街晚餐（参鸡汤/烤肉，楼下就是）；精力好可打车 15 分钟上南山首尔塔看夜景（缆车约 23:00 收班，周五人少夜景通透）</div></div>
+        <div class="day"><div class="dn">D2<span>12/12六</span></div><div class="dt"><b>古宫一日</b>（民宿→景福宫约 30 分，2号线乙支路3街换3号线）：景福宫 10:00 换岗仪式 → 北村韩屋村 → 仁寺洞午餐 → 下午新世界百货（明洞店）或广藏市场小吃 → 晚上清溪川冬季星光灯饰。周六人多，早出门</div></div>
+        <div class="day"><div class="dn">D3<span>12/13日</span></div><div class="dt"><b>二选一</b>：A. 乐天世界圣诞季（室内为主，冬天友好）；B. 南怡岛 + 晨静树木园"五色星光庭园"冬季灯光节（中文一日团最省事，KKday/飞猪可比价）</div></div>
+        <div class="day"><div class="dn">D4<span>12/14一</span></div><div class="dt"><b>扫尾购物 + KE891 回程</b>：上午先逛楼下（梨大 Olive Young + 时尚街），要补明洞就 2号线 4 站直达 → 14:00 回民宿取寄存行李 → <b>14:40 出发</b> 梨大站→弘大入口→AREX → 16:10 到仁川 T2（值机 + 退税 + 17:00 前免税提货）→ 19:00 起飞 → 20:25 落地浦东 T1</div></div>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>&#128176; 预算参考（人均）</h4>
+      <div class="bwrap">
+        <div class="bbar"><div class="bt"><span>机票（往返临期）</span><span>2500-4000 元</span></div><div class="bb"><i style="width:100%"></i></div></div>
+        <div class="bbar"><div class="bt"><span>民宿 3 晚（双人分摊）</span><span>900-1500 元</span></div><div class="bb"><i style="width:37.5%;background:linear-gradient(90deg,#2FA44F,#5BC97F)"></i></div></div>
+        <div class="bbar"><div class="bt"><span>吃行门票 × 4 天</span><span>1200-2000 元</span></div><div class="bb"><i style="width:50%;background:linear-gradient(90deg,#D97706,#F0A24C)"></i></div></div>
+        <div class="bbar"><div class="bt"><span>eSIM + 保险</span><span>60-100 元</span></div><div class="bb"><i style="width:2.5%;background:linear-gradient(90deg,#8A97A8,#B3BECA)"></i></div></div>
+        <div class="bbar total"><div class="bt"><span><b>合计（不含购物）</b></span><span><b>约 4700-7600 元</b></span></div><div class="bb"><i style="width:100%"></i></div></div>
+      </div>
+      <div class="pnote">女朋友是买手的话：楼下梨大时尚街就是年轻女装零售集散地，出门就能看货；东大门 DDP（2号线 7 站直达）零售层逛店无需批发执照，零售楼一般上午 10 点前后开门，批发楼夜晚开市干到凌晨。</div>
+    </div>
+
+    <div class="info" style="grid-column:span 3;border-top-color:var(--green);">
+      <h4>&#128203; 电子入境卡速填卡（落地照抄 · 官方有简体中文界面）</h4>
+      <table>
+        <tr><td>官网唯一入口</td><td>e-arrivalcard.go.kr（免费）</td></tr>
+        <tr><td style="white-space:normal">个人信息（姓名/生日/性别/护照号/有效期）</td><td style="white-space:normal">与护照信息页完全一致，可上传护照照片页自动识别</td></tr>
+        <tr><td>邮箱</td><td>常用邮箱（接收电子回执）</td></tr>
+        <tr><td>航班号 · 入境日期</td><td>KE888（交通方式 AIR）· 2026-12-11</td></tr>
+        <tr><td>入境目的 · 停留期间</td><td>观光 Sightseeing · 12/11 ~ 12/14</td></tr>
+        <tr><td>在韩住址</td><td style="white-space:normal">서울특별시 서대문구 이화여대7길 20-5, 3층（03766）</td></tr>
+        <tr><td>在韩电话</td><td>+86 + 手机号</td></tr>
+        <tr><td>健康申报</td><td>如实（无发热等症状选“无”）</td></tr>
+      </table>
+      <div class="pnote">流程：选简体中文 → 同意条款 → 邮箱验证 → 上传护照照片页（自动识别）或手填 → 补行程信息 → 提交出确认页<b>截图保存</b>。国内网络打不开官网，就连仁川机场免费 WiFi「AirportWiFi」落地填（12/11 当天填仍合规），T2 到达层也有自助终端；<b>凡要付款/输支付信息的都是钓鱼站</b>。回程 KE891 离境无需再填。</div>
+    </div>
+  </div>
+
+  <!-- ===== 购物攻略 · 男士向 ===== -->
+  <div class="shop-panel">
+    <h3>&#128717;&#65039; 购物攻略 · 男士向 <span class="sp-cap">D4 上午按需选路线 · 价格为约数（1 万₩ ≈ 50 元）</span></h3>
+    <div class="shop-grid4">
+      <div class="shop-col">
+        <h4>&#128085; 男士衣服</h4>
+        <ul>
+          <li><b>Musinsa Standard 弘大/圣水店</b>：牛津纺衬衫（3-4万₩）、重磅纯棉T（2万内）、水洗牛仔直筒裤（5-6万₩）、羊毛混纺大衣（15-20万₩）、羽绒服（15-25万₩）、渔夫帽/毛线帽（1-2万₩）——主打通用版型，闭眼买不翻车</li>
+          <li><b>thisisneverthat 弘大旗舰</b>：Logo 卫衣（8-10万₩）、基础连帽衫（7-9万₩）、工装夹克（15万₩上下）——比国内代购便宜 30% 上下</li>
+          <li><b>乐天奥特莱斯首尔站店 F3</b>：正装、户外冲锋衣、牛仔裤折扣尾货，运气好 3-5 折</li>
+          <li><b>免税店配件</b>： belt/皮夹/墨镜送人性价比高</li>
+        </ul>
+      </div>
+      <div class="shop-col">
+        <h4>&#129514; 男士护肤（楼下 OY 梨大店一站购齐）</h4>
+        <ul>
+          <li><b>OY 必买</b>：AHC 男士水乳套装（<span class="sprice">3-5万₩</span>，送人自用两相宜）、OBge 男士洁面/素颜霜（<span class="sprice">1-2万₩</span>，韩国男线销量常年第一）</li>
+          <li><b>口碑精品</b>：Round Lab 独岛爽肤水/修护精华（2-3万₩）、Torriden 低分子玻尿酸精华（2万₩内）、Anua / Skin1004 防晒（1.5-2万₩）</li>
+          <li><b>工具</b>：发蜡/发泥（1万内）、OY 自有品牌 1+1 护手霜/唇膏（各 5千₩内）</li>
+          <li><b>省钱</b>：注册会员 95 折 + 1+1 叠加；满 1.5 万₩ 出示护照办退税</li>
+        </ul>
+      </div>
+      <div class="shop-col">
+        <h4>&#128142; 奢侈品（明洞步行圈一站比完）</h4>
+        <ul>
+          <li><b>免税店推荐藏品</b>：OMEGA 蝶飞/海马（新罗免税常有 12-18% 折上折）、LONGINES 名匠系列（免税价好）、Cartier Love 手环（需配货，可问）、Montblanc 钢笔/皮带（送长辈最稳）</li>
+          <li><b>墨镜</b>：Gentle Monster（韩国本土奢侈品，明洞旗舰店款式最全 4-7十万₩）、GM×Jennie 联名看缘分</li>
+          <li><b>百货正价店</b>：LV/爱马仕热门款不免税，当国内价参考；新世界会员积分可换券</li>
+          <li><b>提醒</b>：名表随身不托运；入境超额 5000 元主动申报</li>
+        </ul>
+      </div>
+      <div class="shop-col">
+        <h4>&#128241; 数码电子</h4>
+        <ul>
+          <li><b>Apple 明洞店</b>：AirPods Pro 2 / Apple Watch（免税不适用但汇率好，约比国行便宜 5-10%）；Mac/iPad 价差小，不值得扛；注意保修条款（国保不通用）</li>
+          <li><b>龙山电子城</b>：LG/Samsung 显示器与耳机、二手相机镜头（价格约为国内 6-7成，验机购买留小票）、SD卡/移动 SSD（三星 T 系列常比国内便宜 20%+）</li>
+          <li><b>免税店音频</b>：Bose QC 消耳 / Sony WH-1000X 系列（免税+汇率常便宜 15-25%）</li>
+          <li><b>注意</b>：韩国 220V 同国内、圆头插——需要转换头充电；开箱验机、留好小票</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shop-route"><b>&#128663; D4 上午动线三选一（14:00 前必须回民宿取行李，14:40 出发去机场）：</b><br>
+      &#9312; <b>数码线</b>：9:30 出发 → 2号线市厅换1号线龙山 I'Park Mall + 电子城 → 11:30 返回 → 明洞/梨大扫尾<br>
+      &#9313; <b>奢品+护肤线</b>：9:30 明洞（新世界 + 乐天免税 + 新罗免税）→ 楼下 Olive Young 补货 → 13:45 回民宿<br>
+      &#9314; <b>男装线</b>：10:00 弘大 Musinsa Standard（开启约 10:30，早了先吃早餐）→ thisisneverthat → 13:30 回梨大<br>
+      <span class="rr">&#9888; 12/14 周一商场与专卖店正常营业，但免税提货 17:00 截止，逛得再好也别误了 14:40 出发</span></div>
+  </div>
+
+  <footer>
+    <div class="wrap">行前清单看板 · 数据仅存本地浏览器（localStorage），勾选自动保存 · 航班时刻 2026-12-08 经携程时刻表核验（2026 冬春航季），冬航季偶有微调以大韩航空通知为准 · 祝首尔之行顺利 &#9992;&#65039;</div>
+  </footer>
+</div>
+
+<script>
+  var KEY = 'seoul-trip-checklist-202612';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
+  var RATE = 198; // 2026-12-08 中间价 1 CNY ≈ 198 KRW
+
+  // 为每个阶段卡注入迷你进度条
+  (function(){
+    document.querySelectorAll('.phase-card').forEach(function(card){
+      var m = document.createElement('div');
+      m.className = 'mini';
+      m.innerHTML = '<div class="mb"><i></i></div><span class="mn">0/0</span>';
+      card.querySelector('h3').after(m);
+    });
+  })();
+
+  var RING_C = 2 * Math.PI * 52; // 326.73
+
+  function render(){
+    var boxes = document.querySelectorAll('ul.cl input[type=checkbox]');
+    var done = 0;
+    boxes.forEach(function(b){
+      b.checked = !!saved[b.id];
+      if (b.checked) { done++; b.closest('li').classList.add('done'); }
+      else { b.closest('li').classList.remove('done'); }
+    });
+    var total = boxes.length;
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    document.getElementById('pdone').textContent = done;
+    document.getElementById('ptotal').textContent = total;
+    document.getElementById('pct').textContent = pct + '%';
+    document.getElementById('pfill').style.width = pct + '%';
+    document.getElementById('ringpct').textContent = pct + '%';
+    var ring = document.getElementById('ringfg');
+    if (ring) ring.style.strokeDashoffset = RING_C * (1 - pct / 100);
+    document.querySelectorAll('.phase-card').forEach(function(card){
+      var bs = card.querySelectorAll('ul.cl input[type=checkbox]');
+      var d = 0; bs.forEach(function(b){ if (b.checked) d++; });
+      var bar = card.querySelector('.mini .mb i');
+      var lab = card.querySelector('.mini .mn');
+      if (bar && lab) { bar.style.width = (bs.length ? d * 100 / bs.length : 0) + '%'; lab.textContent = d + '/' + bs.length; }
+    });
+  }
+
+  document.addEventListener('change', function(e){
+    if (e.target && e.target.type === 'checkbox' && e.target.closest && e.target.closest('ul.cl')) {
+      saved[e.target.id] = e.target.checked;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      render();
+    }
+  });
+
+  function resetAll(){
+    if (confirm('确定清空全部勾选记录吗？')) {
+      saved = {};
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      render();
+    }
+  }
+
+  // 实时倒计时（KE888 起飞 2026-12-11 14:00 北京时间）
+  function tickCountdown(){
+    var dep = new Date('2026-12-11T14:00:00+08:00').getTime();
+    var now = Date.now();
+    var el = document.getElementById('dday');
+    if (!el) return;
+    if (now >= dep) { el.parentElement.innerHTML = '\u{1F6EB} 旅途中 · 尽情玩！'; return; }
+    var ms = dep - now;
+    var days = Math.floor(ms / 86400000);
+    var hours = Math.floor(ms % 86400000 / 3600000);
+    el.textContent = days;
+    var h = document.getElementById('dhour');
+    if (h) h.textContent = hours + ' 小时 ';
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 60000);
+
+  // 汇率换算器（双向）
+  function q(id){ return document.getElementById(id); }
+  function cvCny(){
+    var v = parseFloat(q('cnyIn').value) || 0;
+    q('krwIn').value = v ? Math.round(v * RATE).toLocaleString() : '';
+  }
+  function cvKrw(){
+    var v = parseFloat(String(q('krwIn').value).replace(/,/g, '')) || 0;
+    q('cnyIn').value = v ? (v / RATE).toFixed(1) : '';
+  }
+  function fillCny(v){ q('cnyIn').value = v; cvCny(); }
+  function fillKrw(v){ q('krwIn').value = v.toLocaleString(); cvKrw(); }
+  if (q('cnyIn')) {
+    q('cnyIn').addEventListener('input', cvCny);
+    q('krwIn').addEventListener('input', cvKrw);
+  }
+
+  render();
+</script>
+</body>
+</html>
